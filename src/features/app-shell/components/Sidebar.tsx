@@ -6,19 +6,18 @@ import { useState } from "react";
 import {
   ChevronDown,
   ChevronRight,
-  ChevronsUpDown,
   PanelLeftClose,
   PanelLeftOpen,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { currentUser } from "@/lib/current-user";
-import { Avatar } from "@/components/ui/Avatar";
 import { CountBadge } from "@/components/ui/Tag";
+import { AccountMenu } from "./AccountMenu";
 import { isItemActive, isPathActive, navItems, type NavItem } from "../nav.config";
 
 type Props = {
   collapsed: boolean;
   onToggle: () => void;
+  email: string;
 };
 
 function LogoMark({ size }: { size: "sm" | "md" }) {
@@ -34,13 +33,13 @@ function LogoMark({ size }: { size: "sm" | "md" }) {
   );
 }
 
-export function Sidebar({ collapsed, onToggle }: Props) {
-  return collapsed ? <Rail onToggle={onToggle} /> : <ExpandedNav onToggle={onToggle} />;
+export function Sidebar({ collapsed, onToggle, email }: Props) {
+  return collapsed ? <Rail onToggle={onToggle} email={email} /> : <ExpandedNav onToggle={onToggle} email={email} />;
 }
 
 /* ---------------------------------------------------------------- expanded */
 
-function ExpandedNav({ onToggle }: { onToggle: () => void }) {
+function ExpandedNav({ onToggle, email }: { onToggle: () => void; email: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState<Record<string, boolean>>({ work: true });
 
@@ -84,17 +83,7 @@ function ExpandedNav({ onToggle }: { onToggle: () => void }) {
         ))}
       </ul>
 
-      <button
-        type="button"
-        className="flex w-full cursor-pointer items-center gap-2.5 rounded-2xl border border-uv-border p-2.5 text-left hover:bg-uv-canvas"
-      >
-        <Avatar initials={currentUser.initials} size="sm" />
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate text-sm font-extrabold text-uv-ink">{currentUser.name}</span>
-          <span className="truncate text-xs font-medium text-uv-text-muted">{currentUser.role}</span>
-        </span>
-        <ChevronsUpDown size={16} className="text-uv-text-subtle" />
-      </button>
+      <AccountMenu email={email} variant="expanded" />
     </nav>
   );
 }
@@ -172,7 +161,7 @@ function ExpandedItem({
 
 /* --------------------------------------------------------------- collapsed */
 
-function Rail({ onToggle }: { onToggle: () => void }) {
+function Rail({ onToggle, email }: { onToggle: () => void; email: string }) {
   const pathname = usePathname();
 
   return (
@@ -204,7 +193,7 @@ function Rail({ onToggle }: { onToggle: () => void }) {
       </ul>
 
       <div className="mt-auto">
-        <Avatar initials={currentUser.initials} />
+        <AccountMenu email={email} variant="rail" />
       </div>
     </nav>
   );

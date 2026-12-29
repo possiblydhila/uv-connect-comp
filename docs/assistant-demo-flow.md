@@ -10,7 +10,8 @@ actions, then show it works for a different person.
 ## Before you start
 
 1. `npm run dev`, open the local URL (port 3000, or the one the terminal prints).
-2. Set **View as → New joiner** (bottom-right pill) and go to **Home** (`/`).
+2. Sign in with `rina.new@ultraloyalty.id` (new joiner) on `/login`, or sign in as the existing employee
+   and set **View as → New joiner** (bottom-right pill). Then go to **Home** (`/`).
 3. Reload once. Assistant state (chats, "Booked" confirmations) lives in memory and resets on reload.
 4. Dates are computed from today's clock, so nothing needs editing on the day.
 

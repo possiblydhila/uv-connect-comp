@@ -14,14 +14,22 @@ function defaultCollapsed(persona: Persona, pathname: string) {
   return !(persona === "onboard" && pathname === "/");
 }
 
-export function AppShell({ persona, children }: { persona: Persona; children: React.ReactNode }) {
+export function AppShell({
+  persona,
+  email,
+  children,
+}: {
+  persona: Persona;
+  email: string;
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
   const [override, setOverride] = useState<boolean | null>(null);
   const collapsed = override ?? defaultCollapsed(persona, pathname);
 
   return (
     <div className="flex min-h-screen">
-      <Sidebar collapsed={collapsed} onToggle={() => setOverride(!collapsed)} />
+      <Sidebar collapsed={collapsed} onToggle={() => setOverride(!collapsed)} email={email} />
       <main className="min-w-0 flex-1">{children}</main>
       <PrototypeToolbar persona={persona} />
     </div>

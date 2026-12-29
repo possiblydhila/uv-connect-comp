@@ -18,7 +18,10 @@ Navigation, page frame and the prototype persona switch. Wraps every page via
 - **Active state** comes from the URL; a group is active when any child is.
 - **TopBar**: optional title slot, optional clock-in widget (Home), notification bell.
 - **Clock widget**: toggles clocked in/out and stamps the current time (local state only).
-- **Persona switch** (`PrototypeToolbar` + `actions.ts`): prototype-only; sets the `uv_persona` cookie.
+- **Persona switch** (`PrototypeToolbar` + `actions.ts`): prototype-only; sets the `uv_persona` cookie
+  (ignored when signed out). It overrides the persona of the signed-in account.
+- **Account menu** (`AccountMenu.tsx`): bottom of the expanded nav and the avatar on the rail. Shows the
+  signed-in email and **Sign out** (see [auth](../auth/README.md)).
 
 ## Files
 
@@ -28,7 +31,8 @@ Navigation, page frame and the prototype persona switch. Wraps every page via
 | `components/AppShell.tsx` | Client shell: nav collapse state, renders sidebar + page |
 | `components/Sidebar.tsx` | `ExpandedNav` and `Rail` (with flyouts) |
 | `components/TopBar.tsx`, `ClockWidget.tsx` | Page header pieces |
-| `components/PrototypeToolbar.tsx`, `actions.ts` | Persona switcher (remove with auth) |
+| `components/AccountMenu.tsx` | Account menu with Sign out |
+| `components/PrototypeToolbar.tsx`, `actions.ts` | Persona switcher (remove with real SSO) |
 
 ## Deviations from the design
 
@@ -42,12 +46,13 @@ Navigation, page frame and the prototype persona switch. Wraps every page via
 
 - Sidebar is sticky at viewport height; on windows shorter than ~760px the collapsed rail clips.
 - No keyboard arrow-key navigation inside flyouts (Tab works).
-- Account menu and notifications are visual stubs.
+- Account menu has no profile or settings yet, and notifications are a visual stub.
 
 ## Status / Next
 
 - [x] Both nav modes, flyouts, accordion, active states
-- [ ] Account menu (profile, sign out)
+- [x] Account menu with Sign out
+- [ ] Account menu: profile and settings
 - [ ] Notifications panel
 - [ ] Permission-filtered nav
 - [ ] Mobile drawer (design has "Nav F" exploration)
