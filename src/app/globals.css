@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens, ported 1:1 from the uv-ai.pen variables.
+ * Class usage: bg-uv-canvas, text-uv-ink, bg-uv-green-100 ...
+ */
+@theme {
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+
+  --color-brand-25: #f6fef9;
+  --color-brand-50: #ecfdf3;
+  --color-brand-100: #d1fadf;
+  --color-brand-600: #079455;
+  --color-brand-700: #067647;
+
+  --color-uv-canvas: #f3fbf6;
+  --color-uv-surface: #ffffff;
+  --color-uv-border: #e4f2ea;
+  --color-uv-border-strong: #d0d5dd;
+
+  --color-uv-green-100: #d1fadf;
+  --color-uv-green-200: #a6f4c5;
+  --color-uv-green-500: #12b76a;
+  --color-uv-green-700: #067647;
+  --color-uv-link: #027a48;
+
+  --color-uv-ink: #101828;
+  --color-uv-text-strong: #344054;
+  --color-uv-text-body: #475467;
+  --color-uv-text-muted: #667085;
+  --color-uv-text-subtle: #98a2b3;
+  --color-uv-gray-100: #f2f4f7;
+
+  --color-uv-blue-bg: #e0eaff;
+  --color-uv-blue-fg: #3538cd;
+  --color-uv-amber-bg: #fef0c7;
+  --color-uv-amber-fg: #b54708;
+  --color-uv-pink-bg: #fce7f6;
+  --color-uv-pink-fg: #c11574;
+  --color-uv-red-bg: #fef3f2;
+  --color-uv-red-fg: #b42318;
+  --color-uv-warning-bg: #fffaeb;
+
+  --color-uv-danger: #f04438;
+  --color-uv-warning: #fdb022;
+  --color-uv-purple: #7a5af8;
+
+  --color-forest-950: #06251a;
+  --color-forest-700: #0f5132;
+  --color-forest-accent: #3ddc97;
+
+  /* Colors used in frames but not declared as variables in the .pen file */
+  --color-uv-hero-existing: #c9f5de;
+  --color-uv-sand: #fbf0d4;
+  --color-uv-sand-ink: #3b2a05;
+  --color-uv-sand-strong: #7a2e0e;
+  --color-uv-sand-body: #55270f;
+  --color-uv-clock-out: #d66058;
+  --color-uv-starter-text: #b7d9c7;
+
+  --shadow-card: 0 4px 16px rgb(16 24 40 / 0.07);
+  --shadow-flyout: 0 8px 24px rgb(16 24 40 / 0.13);
+
+  --radius-card: 24px;
+}
+
+body {
+  background: var(--color-uv-canvas);
+  color: var(--color-uv-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes uv-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.uv-fade-up {
+  animation: uv-fade-up 0.28s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uv-fade-up {
+    animation: none;
+  }
+}
