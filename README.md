@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UV Connect
 
-## Getting Started
+Ultra Voucher's internal portal. This repo is the **front-end working prototype** built from the
+`uv-ai.pen` design (frames `FIX HOMEPAGE *` and `FIX ASSISTANT PAGE *`). There is no backend yet:
+all data is mocked behind small seams so a real API can replace it later.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build (also typechecks)
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Use the **"View as"** pill at the bottom-right to flip between the two designed personas
+(New joiner / Existing employee). It sets a cookie that stands in for the signed-in user's state.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · lucide-react ·
+Plus Jakarta Sans (`next/font`). Details and reasoning: [docs/architecture.md](docs/architecture.md).
 
-## Learn More
+## Features (one doc per feature, kept next to its code)
 
-To learn more about Next.js, take a look at the following resources:
+| Feature | Code | Doc |
+| --- | --- | --- |
+| App shell (nav, top bar, persona switch) | `src/features/app-shell` | [README](src/features/app-shell/README.md) |
+| Home | `src/features/home` | [README](src/features/home/README.md) |
+| UV Assistant | `src/features/assistant` | [README](src/features/assistant/README.md) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+When you iterate on a feature, update its README's **Status / Next** section in the same change.
+The cross-feature backlog is in [docs/roadmap.md](docs/roadmap.md).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Demoing to stakeholders? Follow the run-sheet in [docs/assistant-demo-flow.md](docs/assistant-demo-flow.md).
