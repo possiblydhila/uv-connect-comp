@@ -31,6 +31,11 @@ personas. Sign out from the account menu at the bottom of the sidebar. Productio
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · lucide-react ·
 Plus Jakarta Sans (`next/font`). Details and reasoning: [docs/architecture.md](docs/architecture.md).
 
+## Design
+
+[DESIGN.md](DESIGN.md) is the design foundation (colour, type, shape, spacing, components), mirrored
+from the `UV Foundations` frame in `uv-ai.pen`. Read it before adding UI.
+
 ## Features (one doc per feature, kept next to its code)
 
 | Feature | Code | Doc |

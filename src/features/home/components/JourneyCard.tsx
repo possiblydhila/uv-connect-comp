@@ -21,7 +21,7 @@ export function JourneyCard() {
         }
       />
       <div className="flex flex-col gap-6 lg:flex-row">
-        <div className="flex flex-1 flex-col items-start gap-4 rounded-[20px] bg-uv-sand p-7 outline outline-1 -outline-offset-[0.5px] outline-[#f3dda0]">
+        <div className="flex flex-1 flex-col items-start gap-4 rounded-[20px] bg-uv-sand p-7 outline outline-1 -outline-offset-[0.5px] outline-uv-sand-border">
           <span className="text-xs font-extrabold tracking-[1px] text-uv-sand-ink">NEXT UP</span>
           <h3 className="text-[32px] font-extrabold leading-tight text-uv-ink">{next.title}</h3>
           <p className="text-[15px] font-medium text-uv-sand-ink">{next.body}</p>

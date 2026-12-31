@@ -52,6 +52,7 @@
   /* Colors used in frames but not declared as variables in the .pen file */
   --color-uv-hero-existing: #c9f5de;
   --color-uv-sand: #fbf0d4;
+  --color-uv-sand-border: #f3dda0;
   --color-uv-sand-ink: #3b2a05;
   --color-uv-sand-strong: #7a2e0e;
   --color-uv-sand-body: #55270f;

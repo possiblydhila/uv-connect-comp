@@ -26,7 +26,7 @@ export function OnboardRail() {
 
 function BuddyCard() {
   return (
-    <Card className="items-center bg-uv-sand outline outline-1 -outline-offset-[0.5px] outline-[#f3dda0]">
+    <Card className="items-center bg-uv-sand outline outline-1 -outline-offset-[0.5px] outline-uv-sand-border">
       <Avatar initials={buddy.initials} size="xl" className="bg-white text-uv-amber-fg" />
       <span className="text-[13px] font-bold text-uv-sand-strong">Meet your buddy</span>
       <span className="text-[22px] font-extrabold text-uv-ink">{buddy.name}</span>

@@ -27,6 +27,8 @@ Rules of thumb:
 
 ## Design tokens
 
+The spec lives in [DESIGN.md](../DESIGN.md). This section covers how it is wired.
+
 `src/app/globals.css` mirrors the 70 variables in `uv-ai.pen` (`$uv-green-500` is `bg-uv-green-500`,
 `$uv-ink` is `text-uv-ink`, and so on). Colors that appear in frames but are not declared as
 variables (sand panel, hero green, clock-out red) were added with `uv-` names and are listed at the
